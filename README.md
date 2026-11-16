@@ -1,43 +1,5 @@
-# 🎓 Student Academic Performance Prediction — A+ Task Checklist (FINAL)
-
-**Course:** IT7103 Advanced AI Applications · **Weight:** 40% (CILO 1 + CILO 2) · **Due:** 15-Dec-2026, 11:55 PM
-
-> ⚠️ **IMPORTANT RULES**
-> * **Only the team leader submits** (on Moodle)
-> * Built in **Google Colab**, submitted as the downloaded **.ipynb**
-> * Report must be **.doc / .docx** (not PDF)
-> * **ONE ZIP folder only (RAR = zero marks)** containing the .ipynb file(s) + .docx report
-> * ZIP named **StreamNo_LeaderID** (e.g. `08_202316152`)
-> * Late = capped at 60%; **2 calendar days late = 0%**
-> * Every step in Colab must have **comments / markdown explanations**
-> * **Justify every choice** (the brief says "explain and justify methodological choices at each stage")
-> * Any references consulted must be **cited**
-
+MILESTONESSSSS
 ---
-
-## 📊 0. Dataset Facts (Project1-EducationDataset.csv) — PLAN FOR THESE
-* **154,314 rows × 20 columns**, 6,000 students, 8 semesters (2020Spring → 2023Fall)
-* **Several courses per student per semester** (avg ~4.3) → lag/rolling features need a **student-semester level** (e.g. average final_exam per semester) or a clearly justified alternative
-* **Semester is text like `2021Spring`** → alphabetical sort is WRONG (`2020Fall` comes before `2020Spring`). Convert to a **year + term order number** before sorting
-* **Missing values (~7% each):** study_hours, attendance_rate, homework_avg, **final_exam (target)**
-* **Invalid / inconsistent values to clean:**
-  * grade_letter has **`ERR` label (780 rows)**
-  * numeric_grade has **-10 and 105–110** (outside 0–100)
-  * prior_gpa has **-1 and 5.0** (outside 0–4)
-  * age up to **65**, study_hours up to **119.9** per week → outlier candidates
-  * **1,911 repeated student + semester + course rows** with different values → decide: duplicates, retakes, or errors?
-* **Severe class imbalance:** B = 27,775 rows but **F = only 544** → balancing is required
-* **numeric_grade correlates 0.66 with final_exam** → likely calculated from it, so treat it as **leakage for regression too** (or justify keeping it)
-* **3,873 students have 6+ semesters** → plenty of choice for the time-series student
-
-## 🟢 1. Project Setup
-* [ ] Create shared Google Colab notebook (share with all members as editors)
-* [ ] Create shared Google Drive folder (dataset, notebook, report, figures)
-* [ ] Load dataset into Colab (Drive mount or upload)
-* [ ] Import libraries (pandas, numpy, matplotlib/seaborn, scikit-learn, statsmodels, imbalanced-learn)
-* [ ] Set a fixed **random_state** for reproducibility
-* [ ] Title cell with group members' names + student IDs + short project intro
-* [ ] Split tasks between members (see table at bottom)
 
 ## 🟡 2. Data Cleaning & Outlier Handling (Objective 1)
 * [ ] Initial inspection: `shape`, `info()`, `describe()`, `head()`, `value_counts()` on categoricals
